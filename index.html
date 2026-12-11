@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioCraft — Free Job Resume & Marriage Biodata Maker</title>
+  <meta name="description" content="Create a professional Job Resume or Marriage Biodata in 1 minute. Live preview and instant A4 PDF download." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P3NRG34G"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body>
+  <header class="navbar no-print">
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="brand-icon">📄</span>
+        <span>BioCraft</span>
+      </div>
+      <div class="mode-switch" role="tablist">
+        <button class="mode-btn active" data-mode="resume">Job Resume</button>
+        <button class="mode-btn" data-mode="biodata">Marriage Biodata</button>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-pro" id="btn-open-pro">👑 Pro (₹29)</button>
+        <button class="btn btn-primary" id="btn-download-pdf">Download A4 PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container builder-layout">
+    <!-- LEFT: FORM -->
+    <section class="form-pane no-print">
+      <div class="template-bar">
+        <label for="template-select">Template Style</label>
+        <select id="template-select">
+          <option value="classic">Classic Indigo (Free)</option>
+          <option value="royal">Royal Gold (Free)</option>
+          <option value="minimal">Modern Minimal (Free)</option>
+          <option value="executive">👑 Executive Navy (PRO)</option>
+        </select>
+      </div>
+
+      <!-- Photo Upload (Shared) -->
+      <div class="form-card">
+        <h3>Photo (Optional)</h3>
+        <div class="photo-row">
+          <input type="file" id="input-photo" accept="image/*" />
+          <button type="button" class="btn-link" id="btn-remove-photo">Remove</button>
+        </div>
+      </div>
+
+      <!-- RESUME FORM -->
+      <div id="form-resume" class="mode-form active">
+        <div class="form-card">
+          <h3>Personal Details</h3>
+          <div class="grid-2">
+            <input type="text" id="r-name" placeholder="Full Name" value="Rahul Sharma" />
+            <input type="text" id="r-role" placeholder="Job Title (e.g. Web Developer)" value="Frontend Developer" />
+            <input type="text" id="r-phone" placeholder="Phone Number" value="+91 98765 43210" />
+            <input type="email" id="r-email" placeholder="Email Address" value="rahul.sharma@email.com" />
+            <input type="text" id="r-city" placeholder="City, State" value="Jaipur, Rajasthan" />
+            <input type="text" id="r-link" placeholder="Portfolio / LinkedIn (Optional)" value="linkedin.com/in/rahul" />
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>Career Summary</h3>
+          <textarea id="r-summary" rows="3" placeholder="2-3 lines about your experience and strengths...">Passionate developer with hands-on experience building fast, user-friendly websites and web apps.</textarea>
+        </div>
+
+        <div class="form-card">
+          <h3>Skills (Comma separated)</h3>
+          <input type="text" id="r-skills" placeholder="HTML, CSS, JavaScript, React..." value="HTML, CSS, JavaScript, React, Git, Tailwind CSS" />
+        </div>
+
+        <div class="form-card">
+          <h3>Work Experience</h3>
+          <textarea id="r-exp" rows="4" placeholder="Company Name - Role (Year)&#10;• Key achievement...">ABC Tech Pvt Ltd — Junior Web Developer (2024 - Present)
+• Built responsive landing pages and improved page load speed by 40%.</textarea>
+        </div>
+
+        <div class="form-card">
+          <h3>Education</h3>
+          <textarea id="r-edu" rows="3" placeholder="Degree - College (Year)">B.Tech in Computer Science — RTU Kota (2020 - 2024)</textarea>
+        </div>
+      </div>
+
+      <!-- MARRIAGE BIODATA FORM -->
+      <div id="form-biodata" class="mode-form">
+        <div class="form-card">
+          <h3>Personal Details</h3>
+          <div class="grid-2">
+            <input type="text" id="b-name" placeholder="Full Name" value="Aarav Verma" />
+            <input type="text" id="b-dob" placeholder="Date of Birth" value="15 Aug 1998" />
+            <input type="text" id="b-height" placeholder="Height" value="5 ft 9 in" />
+            <input type="text" id="b-religion" placeholder="Religion / Caste" value="Hindu" />
+            <input type="text" id="b-edu" placeholder="Education" value="MBA (Finance)" />
+            <input type="text" id="b-job" placeholder="Occupation & Income" value="Senior Analyst at MNC" />
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>Family Details</h3>
+          <div class="grid-2">
+            <input type="text" id="b-father" placeholder="Father's Name & Occupation" value="Shri Rajesh Verma (Businessman)" />
+            <input type="text" id="b-mother" placeholder="Mother's Name & Occupation" value="Smt. Sunita Verma (Homemaker)" />
+            <input type="text" id="b-siblings" placeholder="Siblings" value="1 Younger Sister (Unmarried)" />
+            <input type="text" id="b-native" placeholder="Native Place / Gotra" value="Lucknow, UP" />
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>Contact Details</h3>
+          <div class="grid-2">
+            <input type="text" id="b-phone" placeholder="Contact Number" value="+91 98765 43210" />
+            <input type="text" id="b-address" placeholder="Residential Address" value="Gomti Nagar, Lucknow" />
+          </div>
+        </div>
+      </div>
+
+      <p class="tip-box">💡 Tip: <strong>Download A4 PDF</strong> par click karke Destination me <strong>"Save as PDF"</strong> chunein.</p>
+    </section>
+
+    <!-- RIGHT: LIVE A4 PREVIEW -->
+    <section class="preview-pane">
+      <div id="a4-sheet" class="a4-sheet tpl-classic">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- UPI Payment Modal -->
+  <div id="upi-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" id="btn-close-modal" aria-label="Close">✕</button>
+      <div class="pro-badge">👑 BIOCRAFT PRO</div>
+      <h2>Unlock Executive Pro Template</h2>
+      <p class="modal-sub">One-time payment of <strong>₹29</strong> via any UPI app (GPay, PhonePe, Paytm).</p>
+
+      <div class="upi-box">
+        <div id="upi-qr-box" class="upi-qr-box"></div>
+        <p class="qr-hint">Scan QR &amp; enter <strong>₹29</strong> in PhonePe, GPay, or Paytm</p>
+        <div class="upi-id-row">
+          <span>UPI ID:</span>
+          <strong id="display-upi-id">arvind079158-4@okaxis</strong>
+          <button type="button" class="btn-copy" id="btn-copy-upi">Copy</button>
+        </div>
+        <a id="upi-pay-link" href="#" target="_blank" rel="noopener" class="btn btn-primary upi-btn">Pay ₹29 Now</a>
+      </div>
+
+      <div class="utr-box">
+        <label for="utr-input">Payment ke baad 12-digit UTR / Ref No. daalein:</label>
+        <div class="utr-row">
+          <input type="text" id="utr-input" placeholder="e.g. 412345678901" maxlength="20" />
+          <button type="button" class="btn btn-primary" id="btn-verify-utr">Unlock</button>
+        </div>
+        <small id="utr-msg" class="utr-msg"></small>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/html2pdf.bundle.min.js" defer></script>
+  <script src="vendor/qrcode.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
