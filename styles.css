@@ -98,10 +98,39 @@ body {
 /* Executive Pro Template */
 .tpl-executive {
   --accent: #1e3a8a;
-  border-top: 12px solid #1e3a8a;
+  border-top: 12px solid var(--accent);
   background: linear-gradient(180deg, #f8fafc 0%, #ffffff 18%);
 }
-.tpl-executive .skill-tag { background: #dbeafe; color: #1e3a8a; }
+.tpl-executive .skill-tag { background: #dbeafe; color: var(--accent); }
+
+/* Royal Emerald & Gold Pro Template */
+.tpl-emerald {
+  --accent: #065f46;
+  border: 6px double #d97706;
+  background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 22%);
+}
+.tpl-emerald .sheet-title h1 { font-family: 'Playfair Display', serif; }
+.tpl-emerald .skill-tag { background: #d1fae5; color: #065f46; }
+
+/* Modern Sidebar Pro Template */
+.tpl-sidebar {
+  --accent: #7c3aed;
+  border-left: 16px solid var(--accent);
+  background: #ffffff;
+}
+.tpl-sidebar .sheet-header {
+  border-bottom: 2px solid #e2e8f0;
+}
+.tpl-sidebar .skill-tag { background: #ede9fe; color: var(--accent); }
+
+/* Rose Crimson Festive Pro Template */
+.tpl-crimson {
+  --accent: #9f1239;
+  border: 8px ridge #be123c;
+  background: linear-gradient(180deg, #fff1f2 0%, #ffffff 20%);
+}
+.tpl-crimson .sheet-title h1 { font-family: 'Playfair Display', serif; }
+.tpl-crimson .skill-tag { background: #ffe4e6; color: #9f1239; }
 
 /* UPI Modal */
 .modal {
@@ -226,15 +255,32 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   margin-bottom: 14px;
 }
 
-.template-bar label { font-weight: 700; font-size: 0.9rem; }
+.tpl-group, .color-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.template-bar label { font-weight: 700; font-size: 0.88rem; }
 .template-bar select {
   padding: 8px 12px;
   border-radius: 8px;
   border: 1px solid var(--border);
   font-family: inherit;
+}
+
+.color-group input[type='color'] {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2px;
+  cursor: pointer;
+  background: #fff;
 }
 
 .form-card {

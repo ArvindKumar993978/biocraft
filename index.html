@@ -39,13 +39,22 @@
     <!-- LEFT: FORM -->
     <section class="form-pane no-print">
       <div class="template-bar">
-        <label for="template-select">Template Style</label>
-        <select id="template-select">
-          <option value="classic">Classic Indigo (Free)</option>
-          <option value="royal">Royal Gold (Free)</option>
-          <option value="minimal">Modern Minimal (Free)</option>
-          <option value="executive">👑 Executive Navy (PRO)</option>
-        </select>
+        <div class="tpl-group">
+          <label for="template-select">Template Style</label>
+          <select id="template-select">
+            <option value="classic">Classic Indigo (Free)</option>
+            <option value="royal">Royal Gold (Free)</option>
+            <option value="minimal">Modern Minimal (Free)</option>
+            <option value="executive">👑 Executive Navy (PRO)</option>
+            <option value="emerald">👑 Royal Emerald &amp; Gold (PRO)</option>
+            <option value="sidebar">👑 Modern Sidebar (PRO)</option>
+            <option value="crimson">👑 Rose Crimson Festive (PRO)</option>
+          </select>
+        </div>
+        <div class="color-group" title="Pro Feature: Custom Accent Color">
+          <label for="custom-color">👑 Color</label>
+          <input type="color" id="custom-color" value="#1e3a8a" />
+        </div>
       </div>
 
       <!-- Photo Upload (Shared) -->
@@ -141,9 +150,9 @@
   <div id="upi-modal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
       <button class="modal-close" id="btn-close-modal" aria-label="Close">✕</button>
-      <div class="pro-badge">👑 BIOCRAFT PRO</div>
-      <h2>Unlock Executive Pro Template</h2>
-      <p class="modal-sub">One-time payment of <strong>₹29</strong> via any UPI app (GPay, PhonePe, Paytm).</p>
+      <div class="pro-badge">👑 BIOCRAFT PRO — ALL 4 TEMPLATES</div>
+      <h2>Unlock All Pro Templates + Custom Colors</h2>
+      <p class="modal-sub">One-time payment of <strong>₹29</strong> unlocks all 4 premium designs &amp; custom color picker.</p>
 
       <div class="upi-box">
         <div id="upi-qr-box" class="upi-qr-box"></div>

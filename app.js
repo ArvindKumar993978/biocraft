@@ -8,9 +8,18 @@ const PRO_PRICE = '29';
 // Optional: Agar Razorpay Payment Link banayein toh yahan paste karein (e.g. 'https://rzp.io/l/xxxx')
 const RAZORPAY_LINK = '';
 
+const PRO_TEMPLATES = new Set(['executive', 'emerald', 'sidebar', 'crimson']);
+
 let currentMode = 'resume';
 let photoDataUrl = '';
 let isProUnlocked = localStorage.getItem('biocraft-pro') === '1';
+let customAccent = localStorage.getItem('biocraft-color') || '';
+
+function trackEvent(name, params = {}) {
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', name, params);
+  }
+}
 
 function esc(str) {
   return String(str || '')
@@ -23,6 +32,11 @@ function renderSheet() {
   const sheet = $('#a4-sheet');
   const tpl = $('#template-select').value;
   sheet.className = `a4-sheet tpl-${tpl}`;
+  if (isProUnlocked && customAccent) {
+    sheet.style.setProperty('--accent', customAccent);
+  } else {
+    sheet.style.removeProperty('--accent');
+  }
 
   const photoHtml = photoDataUrl
     ? `<img src="${photoDataUrl}" class="sheet-photo" alt="Profile photo" />`
@@ -140,11 +154,13 @@ $('#btn-remove-photo').addEventListener('click', () => {
 
 // Direct A4 PDF Download (with print fallback)
 $('#btn-download-pdf').addEventListener('click', async () => {
-  if ($('#template-select').value === 'executive' && !isProUnlocked) {
+  const tpl = $('#template-select').value;
+  if (PRO_TEMPLATES.has(tpl) && !isProUnlocked) {
     openProModal();
     return;
   }
 
+  trackEvent('pdf_downloaded', { mode: currentMode, template: tpl });
   const btn = $('#btn-download-pdf');
   const sheet = $('#a4-sheet');
   if (window.html2pdf) {
@@ -201,32 +217,46 @@ function openProModal() {
 
   $('#utr-msg').textContent = '';
   $('#upi-modal').classList.remove('hidden');
+  trackEvent('pro_modal_opened', { template: $('#template-select').value });
 }
 
 function updateProUI() {
   if (isProUnlocked) {
     $('#btn-open-pro').textContent = '👑 Pro Unlocked';
+    if (customAccent) $('#custom-color').value = customAccent;
   }
 }
 
 $('#btn-open-pro').addEventListener('click', () => {
   if (isProUnlocked) {
-    $('#template-select').value = 'executive';
-    renderSheet();
+    if (!PRO_TEMPLATES.has($('#template-select').value)) {
+      $('#template-select').value = 'executive';
+      renderSheet();
+    }
   } else {
     openProModal();
   }
 });
 
 $('#template-select').addEventListener('change', () => {
-  if ($('#template-select').value === 'executive' && !isProUnlocked) {
+  if (PRO_TEMPLATES.has($('#template-select').value) && !isProUnlocked) {
     openProModal();
   }
 });
 
+$('#custom-color').addEventListener('input', (e) => {
+  if (!isProUnlocked) {
+    openProModal();
+    return;
+  }
+  customAccent = e.target.value;
+  localStorage.setItem('biocraft-color', customAccent);
+  renderSheet();
+});
+
 $('#btn-close-modal').addEventListener('click', () => {
   $('#upi-modal').classList.add('hidden');
-  if (!isProUnlocked && $('#template-select').value === 'executive') {
+  if (!isProUnlocked && PRO_TEMPLATES.has($('#template-select').value)) {
     $('#template-select').value = 'classic';
     renderSheet();
   }
@@ -250,7 +280,10 @@ $('#btn-verify-utr').addEventListener('click', () => {
   localStorage.setItem('biocraft-pro', '1');
   updateProUI();
   $('#upi-modal').classList.add('hidden');
-  $('#template-select').value = 'executive';
+  if (!PRO_TEMPLATES.has($('#template-select').value)) {
+    $('#template-select').value = 'executive';
+  }
+  trackEvent('pro_unlocked', { template: $('#template-select').value });
   renderSheet();
 });
 
