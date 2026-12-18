@@ -276,11 +276,15 @@ $('#btn-verify-utr').addEventListener('click', () => {
     $('#utr-msg').textContent = 'Please enter a valid 12-digit UPI UTR / Ref number.';
     return;
   }
+  const selectedTpl = $('#template-select').value;
   isProUnlocked = true;
   localStorage.setItem('biocraft-pro', '1');
+  if (window.BioCraftFirebase && typeof window.BioCraftFirebase.saveProUnlock === 'function') {
+    window.BioCraftFirebase.saveProUnlock(utr, selectedTpl);
+  }
   updateProUI();
   $('#upi-modal').classList.add('hidden');
-  if (!PRO_TEMPLATES.has($('#template-select').value)) {
+  if (!PRO_TEMPLATES.has(selectedTpl)) {
     $('#template-select').value = 'executive';
   }
   trackEvent('pro_unlocked', { template: $('#template-select').value });
