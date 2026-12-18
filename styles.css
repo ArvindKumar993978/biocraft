@@ -462,6 +462,94 @@ textarea {
   .grid-2 { grid-template-columns: 1fr; }
 }
 
+@media (max-width: 640px) {
+  .container {
+    padding: 0 14px;
+  }
+  .nav-inner {
+    height: auto;
+    padding: 10px 0;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .brand {
+    font-size: 1.08rem;
+  }
+  .mode-switch {
+    order: 3;
+    width: 100%;
+  }
+  .mode-btn {
+    flex: 1;
+    text-align: center;
+    padding: 8px 10px;
+    font-size: 0.84rem;
+  }
+  .nav-actions {
+    margin-left: auto;
+  }
+  .nav-actions .btn {
+    padding: 8px 12px;
+    font-size: 0.82rem;
+  }
+  .builder-layout {
+    padding-top: 16px;
+    gap: 18px;
+  }
+  .template-bar {
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+  .tpl-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .template-bar select {
+    flex: 1;
+    min-width: 0;
+  }
+  .photo-row {
+    flex-wrap: wrap;
+  }
+  .photo-row input[type='file'] {
+    max-width: 100%;
+    font-size: 0.82rem;
+  }
+  .a4-sheet {
+    padding: 20px 16px;
+    min-height: 520px;
+  }
+  .sheet-header {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .sheet-title h1 {
+    font-size: 1.4rem;
+  }
+  .sheet-photo {
+    width: 80px;
+    height: 92px;
+  }
+  .biodata-table td:first-child {
+    width: 44%;
+  }
+  .modal {
+    padding: 12px;
+  }
+  .modal-card {
+    padding: 20px 16px;
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+  .upi-id-row {
+    flex-wrap: wrap;
+  }
+  .utr-row {
+    flex-direction: column;
+  }
+}
+
 /* Print / A4 PDF Export */
 @media print {
   @page { size: A4; margin: 10mm; }
